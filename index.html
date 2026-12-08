@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean task management website built with HTML, CSS and JavaScript.">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">✓</span> TaskFlow</a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="navigation" aria-label="Task views">
+        <button class="nav-link active" data-view="all"><span>▦</span> All tasks <span class="nav-number" id="all-count">0</span></button>
+        <button class="nav-link" data-view="today"><span>◷</span> Today</button>
+        <button class="nav-link" data-view="upcoming"><span>▤</span> Upcoming</button>
+        <button class="nav-link" data-view="completed"><span>✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip"><span class="sparkle">✦</span><strong>Make progress daily</strong><p>Break big goals into smaller tasks. One step at a time.</p></div>
+        <p class="side-footer">TASKFLOW · PERSONAL WORKSPACE</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div><p class="overline">YOUR WORKSPACE</p><h1>My tasks</h1></div>
+        <div class="header-actions">
+          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label>
+          <button class="btn btn-primary" id="add-task"><span>＋</span> Add task</button>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div><h2 id="greeting">A clear plan starts here.</h2><p>Organise your day and focus on what matters.</p></div>
+        <div class="date-pill">◷ <span id="today-date"></span></div>
+      </section>
+
+      <section class="stats" aria-label="Task statistics">
+        <article class="stat"><div class="stat-heading">Total tasks <span class="stat-icon purple">▦</span></div><strong id="total-stat">0</strong><small>Tasks in your workspace</small></article>
+        <article class="stat"><div class="stat-heading">Completed <span class="stat-icon green">✓</span></div><strong id="completed-stat">0</strong><small>Tasks you have finished</small></article>
+        <article class="stat"><div class="stat-heading">In progress <span class="stat-icon blue">↗</span></div><strong id="progress-stat">0</strong><small>Tasks still to do</small></article>
+        <article class="stat"><div class="stat-heading">Overdue <span class="stat-icon orange">!</span></div><strong id="overdue-stat">0</strong><small>Past their due date</small></article>
+      </section>
+
+      <section class="task-section">
+        <div class="section-heading">
+          <div><p class="overline">YOUR LIST</p><h2 id="list-title">All tasks <span id="visible-count">0</span></h2></div>
+          <div class="filters">
+            <select id="priority-filter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select>
+            <select id="sort" aria-label="Sort tasks"><option value="newest">Recently added</option><option value="due">Due date</option><option value="priority">Priority</option></select>
+          </div>
+        </div>
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state"><div class="empty-check">✓</div><h3>No tasks found</h3><p>Add a task or change your filters to see your list.</p><button class="btn btn-primary" id="empty-add">＋ Create a task</button></div>
+      </section>
+      <footer class="footer">Your tasks are saved automatically on this device.</footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="dialog">
+    <form id="task-form">
+      <div class="dialog-head"><div><p class="overline">TASK DETAILS</p><h2 id="dialog-heading">Create a task</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="title">Task name</label>
+      <input class="field" id="title" name="title" maxlength="100" placeholder="e.g. Complete programming assignment" required>
+      <label class="field-label" for="description">Description <span class="muted">(optional)</span></label>
+      <textarea class="field" id="description" name="description" rows="3" maxlength="300" placeholder="Add a few details..."></textarea>
+      <div class="form-row">
+        <div><label class="field-label" for="priority">Priority</label><select class="field" id="priority" name="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
+        <div><label class="field-label" for="due-date">Due date</label><input class="field" id="due-date" name="dueDate" type="date"></div>
+      </div>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="btn btn-secondary" id="cancel-dialog">Cancel</button><button type="submit" class="btn btn-primary">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
